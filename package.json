@@ -45,11 +45,11 @@
     }
   },
   "engines": {
-    "dsh": ">=0.1.7-rc.1 <0.3.0-0"
+    "dsh": ">=0.1.7-rc.1"
   },
   "peerDependencies": {
     "@deepseek-ai/cordis": ">=4.0.4 <5.0.0-0",
-    "@deepseek-ai/dsh-settings": ">=0.1.7-rc.1 <0.3.0-0",
+    "@deepseek-ai/dsh-settings": ">=0.1.7-rc.1",
     "@deepseek-ai/schemastery": ">=3.18.2 <4.0.0-0",
     "react": "^18.2.0"
   },
