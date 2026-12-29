@@ -1,6 +1,6 @@
 # dsh-import-copilot-files
 
-[![DSH compatibility](https://github.com/NEVSTOP-LAB/dsh-import-copilot-files/actions/workflows/dsh-compat.yml/badge.svg)](https://github.com/NEVSTOP-LAB/dsh-import-copilot-files/actions/workflows/dsh-compat.yml)
+[![DSH compatible: 0.2.0-rc.2 | 0.2.1-rc.5 | 0.2.2-rc.5 | 0.3.0-rc.5 | 0.4.0-rc.1](assets/dsh-compat.svg)](https://github.com/NEVSTOP-LAB/dsh-import-copilot-files/actions/workflows/dsh-compat.yml)
 
 A DSH plugin that loads a workspace's own **VSCode / Copilot style AI configuration** (`.github/`)
 into **every** DSH session, so one copy drives both VSCode and DSH. It can also carry
