@@ -389,14 +389,14 @@ host 半侧照常工作（`~/.copilot` 的指令进注入行、技能进目录�
 `workflow_dispatch` 与每周一次的 `schedule` 都会跑。
 
 1. `prepare`：从 `package.json` 读 `engines.dsh`，用 `semver@7 -p -r` 过滤候选
-   （`DSH_VERSIONS` 里是 `0.2.0-rc.2`、`0.2.1-rc.5`、`0.2.2-rc.5` —— 0.2.x 每个大版本取最新
-   非 alpha 版本）。下界抬高后不再覆盖的版本自动退出矩阵，不需要改工作流；一个都不覆盖时该
+   `DSH_VERSIONS`。下界抬高后不再覆盖的版本自动退出矩阵，不需要改工作流；一个都不覆盖时该
    job 直接失败。
 2. `checks`：`npm install` 后跑 `npm run check` 与 `npm test`，只跑一次，不随版本重复。
-3. `compat`（矩阵，每个版本一个 job）：`npm pack` 出 tarball → 用该版本的 CLI 装进隔离
-   profile（`DSH_HOME` 指向 runner 临时目录，**不缓存**，否则会留下上一次构建的 tarball）→
-   `--dump-config` 断言组合结果里出现本插件行（bundle patch 生效）→ 在 profile 的依赖上下文里
-   `import` 插件入口。`~/.npm` 与 `~/.cache/pnpm` 按键缓存，键含 DSH 版本。
+3. `compat`（矩阵，每个版本一个 job）：调用 `NEVSTOP-LAB/dsh-compat-action@v1`，传入
+   `dsh-version`。Action 校验 `engines.dsh`、`npm pack` 出 tarball、用该版本的 CLI 装进隔离
+   profile（`DSH_HOME` 位于 runner 临时目录，**不缓存**，否则会留下上一次构建的 tarball）、
+   `--dump-config` 断言组合结果里出现本插件行（bundle patch 生效），再从被测 DSH 安装树补齐
+   宿主包并 `import` 插件入口。`~/.npm` 与 `~/.cache/pnpm` 按键缓存，键含 DSH 版本。
 
 装载验证覆盖的是「装得上、组合得进、入口 import 得通」这一层；运行期行为由 §3.1–§3.10 的手工
 与离线记录背书，两者互补。判定口径与 DSH 启动前一致（`includePrerelease: true`，§1.3），所以
