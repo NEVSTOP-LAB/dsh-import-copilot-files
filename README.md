@@ -3,6 +3,8 @@
 
 # dsh-import-copilot-files
 
+[![DSH compatibility](https://github.com/NEVSTOP-LAB/dsh-import-copilot-files/actions/workflows/dsh-compat.yml/badge.svg)](https://github.com/NEVSTOP-LAB/dsh-import-copilot-files/actions/workflows/dsh-compat.yml)
+
 DSH 插件：把一个工作区自带的 **VSCode / Copilot 风格 AI 配置**加载进**每一个** DSH 会话，
 同一份 `.github` 在 VSCode 和 DSH 里同时生效。也可以把**工作区之外**的若干配置目录一起带上，
 让一份共享规则喂给所有仓库 —— **默认就带当前用户的 `~/.copilot`**（Copilot CLI 的家目录）。
