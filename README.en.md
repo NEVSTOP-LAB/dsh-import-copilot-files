@@ -1,6 +1,3 @@
-> [!NOTE]
-> Compatible with DSH 0.2.x, 0.3.x and 0.4.x (see `engines.dsh` in `package.json`); tested against `0.2.0-rc.2`, `0.2.1-rc.5`, `0.2.2-rc.5`, `0.3.0-rc.5` and `0.4.0-rc.1` (each version installed into a profile on Linux CI).
-
 # dsh-import-copilot-files
 
 [![DSH compatibility](https://github.com/NEVSTOP-LAB/dsh-import-copilot-files/actions/workflows/dsh-compat.yml/badge.svg)](https://github.com/NEVSTOP-LAB/dsh-import-copilot-files/actions/workflows/dsh-compat.yml)
