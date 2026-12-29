@@ -74,7 +74,7 @@ turn。第三处没有 try/catch 可包：id 不一致时卡片**安静地不渲
 `0.1.7-rc.1`，pnpm 会报一条 invalid peer。
 
 判定口径与 DSH 一致：`semver.satisfies(runtimeVersion, engines.dsh, { includePrerelease: true })`。
-被测矩阵包含 `0.2.0-rc.2`、`0.2.1-rc.5`、`0.2.2-rc.5`、`0.3.0-rc.5`、`0.4.0-rc.1`，由
+被测矩阵包含 `0.2.2-rc.5`、`0.3.0-rc.5`、`0.4.0-rc.1`，由
 [`.github/workflows/dsh-compat.yml`](../.github/workflows/dsh-compat.yml) 逐版本调用兼容性 Action
 验证，记录见 §3.11。本机手工验证环境的记录保留在 §3.1–§3.10。
 
