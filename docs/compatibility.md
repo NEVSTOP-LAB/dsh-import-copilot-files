@@ -58,25 +58,25 @@ turn。第三处没有 try/catch 可包：id 不一致时卡片**安静地不渲
 
 加载期不 import 任何 DSH 包，所以运行期兼容性由 §1.2 的清单决定；`peerDependencies` 里的范围
 只是契约记录（全 optional，不会被安装，也不会拦安装）。真正把关的是 `package.json` 的
-`engines.dsh`：`>=0.1.7-rc.1 <0.3.0-0`。
+`engines.dsh`：`>=0.1.7-rc.1`，不设主版本上界，新 DSH 版本由兼容性矩阵实测。
 
 - 下界 `0.1.7-rc.1`：设置这条链（设置文档由插件自己的 `Config` schema 派生、按 Loader 条目 id
   寻址、页面走 `configForms` 与 `plugins.item`）的最低可用版本。`0.1.5`/`0.1.6` 用的是已被移除的
   「注册设置命名空间」（`ctx.settings.installSection` + `ctx.settingsScope.bind({ namespace })` +
   `settings.plugin.item`），落在范围外，装上也不工作。
-- 上界 `<0.3.0-0`：排除 `0.3` 及其预发布。
+- 不写 `<0.3.0-0` 这类下一个主版本的上界：它会排除 0.3、0.4 及其全部预发布；需要上界时放到再下一个主版本。
 
-`peerDependencies` 与之一致：`@deepseek-ai/dsh-settings` 写 `>=0.1.7-rc.1 <0.3.0-0`，
+`peerDependencies` 记录各自可匹配的范围：`@deepseek-ai/dsh-settings` 写 `>=0.1.7-rc.1`，
 `@deepseek-ai/cordis` 写 `>=4.0.4 <5.0.0-0`，`@deepseek-ai/schemastery` 写
-`>=3.18.2 <4.0.0-0`（覆盖 profile 里实际解析得到的那份，§3.9）。上界都带 `-0`：写成
-`<0.3.0` / `<4.0.0` 时，`0.3.0-alpha.N`、`4.0.0-alpha.N` 这类预发布仍落在范围内。
+`>=3.18.2 <4.0.0-0`（覆盖 profile 里实际解析得到的那份，§3.9）。共享包范围末尾的 `-0`：
+写成 `<4.0.0` 时，`4.0.0-alpha.N` 这类预发布仍落在范围内。
 `dsh-settings` 的下界不能写成 `^0.1.1-rc.2` 那样的 caret 范围：按 semver 的预发布规则它匹配不到
 `0.1.7-rc.1`，pnpm 会报一条 invalid peer。
 
 判定口径与 DSH 一致：`semver.satisfies(runtimeVersion, engines.dsh, { includePrerelease: true })`。
-被测矩阵是 0.2.x 每个大版本取最新非 alpha 版本 —— `0.2.0-rc.2`、`0.2.1-rc.5`、`0.2.2-rc.5`，
-由 [`.github/workflows/dsh-compat.yml`](../.github/workflows/dsh-compat.yml) 逐版本装载验证，
-记录见 §3.11。本机手工验证环境的记录保留在 §3.1–§3.10。
+被测矩阵包含 `0.2.0-rc.2`、`0.2.1-rc.5`、`0.2.2-rc.5`、`0.3.0-rc.5`、`0.4.0-rc.1`，由
+[`.github/workflows/dsh-compat.yml`](../.github/workflows/dsh-compat.yml) 逐版本调用兼容性 Action
+验证，记录见 §3.11。本机手工验证环境的记录保留在 §3.1–§3.10。
 
 ## 2. 升级 DSH 之后按顺序查
 
@@ -383,7 +383,7 @@ host 半侧照常工作（`~/.copilot` 的指令进注入行、技能进目录�
 双语标题/说明等于词典、图标解码为 739 字节的 `data:image/svg+xml;base64,…`。反例（把 `icon.svg`
 改名）两项失败并退 1。离线钉子见 `test/display-metadata.test.js`。
 
-### 3.11 与 DSH 0.2.x 的装载验证（CI）
+### 3.11 与 DSH 多版本的装载验证（CI）
 
 `.github/workflows/dsh-compat.yml` 是兼容声明的守门人：`pull_request`、`push` 到 `main`、
 `workflow_dispatch` 与每周一次的 `schedule` 都会跑。
@@ -449,5 +449,6 @@ pnpm peers check            # 加 --lockfile-only --json 只看 lockfile、机�
 或等它们补齐即可 —— 与本插件无关，也不影响本插件运行。想确认**本插件**不贡献任何一条，
 就在一个只依赖本插件（`"dsh-import-copilot-files": "file:<repo>"`）的临时工程里跑同一条命令，
 应为 `missing: {}` 且退 0 —— 它声明的四个 peer 全是 optional，optional 的缺项不进这份清单；
-但**范围必须能匹配上 profile 里实际装的那一版**：`>=0.1.7-rc.1 <0.3.0-0` 覆盖 `0.1.7-rc.1` 与
-整个 `0.2.x`，`^0.1.1-rc.2` 不匹配（§1.3），写错会从「missing」变成一条 invalid peer。
+但**范围必须能匹配上 profile 里实际装的那一版**：`@deepseek-ai/dsh-settings` 的下界是
+`>=0.1.7-rc.1`（不设主版本上界），Cordis 与 Schemastery 保留各自大版本上界；
+`^0.1.1-rc.2` 不匹配（§1.3），写错会从「missing」变成一条 invalid peer。
